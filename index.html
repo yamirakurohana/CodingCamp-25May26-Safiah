@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spider-Budget Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Daily spending tracker</p>
+        <h1>Spider-Budget Visualizer</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">L</button>
+    </header>
+
+    <section class="balance-panel" aria-label="Total balance">
+      <span>Total Balance</span>
+      <strong id="totalBalance">$0.00</strong>
+      <small id="limitMessage">Set a spending limit to activate alerts.</small>
+    </section>
+
+    <section class="grid-layout">
+      <form class="panel form-panel" id="transactionForm">
+        <div class="panel-heading">
+          <h2>Add Transaction</h2>
+          <p>Log today&apos;s expense before it swings away.</p>
+        </div>
+
+        <label for="itemName">Item Name</label>
+        <input id="itemName" name="itemName" type="text" placeholder="Coffee, bus ticket, movie..." autocomplete="off">
+
+        <label for="amount">Amount</label>
+        <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00">
+
+        <label for="category">Category</label>
+        <select id="category" name="category"></select>
+
+        <div class="custom-category">
+          <input id="customCategory" type="text" placeholder="Add custom category">
+          <button id="addCategoryButton" type="button">Add</button>
+        </div>
+
+        <label for="spendingLimit">Spending Limit</label>
+        <input id="spendingLimit" type="number" min="0" step="0.01" placeholder="Optional limit">
+
+        <p class="error-message" id="errorMessage" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Add Transaction</button>
+      </form>
+
+      <section class="panel chart-panel" aria-label="Spending chart">
+        <div class="panel-heading">
+          <h2>Spending by Category</h2>
+          <p>Pie chart updates with every transaction.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="categoryChart" width="280" height="280" aria-label="Pie chart of spending by category"></canvas>
+        </div>
+        <div class="legend" id="chartLegend"></div>
+      </section>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="transactions-heading">
+        <div>
+          <h2>Transactions</h2>
+          <p id="transactionCount">No items yet.</p>
+        </div>
+        <select id="sortSelect" aria-label="Sort transactions">
+          <option value="newest">Newest</option>
+          <option value="amount">Amount</option>
+          <option value="category">Category</option>
+        </select>
+      </div>
+      <div class="transaction-list" id="transactionList"></div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
